@@ -1,3 +1,7 @@
-from django.shortcuts import render
+from .models import Technician
+from .serializers import TechnicianSerializer
+from rest_framework import viewsets
 
-# Create your views here.
+class TechnicianViewSet(viewsets.ModelViewSet):
+    queryset = Technician.objects.all()
+    serializer_class = TechnicianSerializer
